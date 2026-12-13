@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+knowgap.sqlite3
+ml/subtopic_random_forest.pkl
