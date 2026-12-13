@@ -1,0 +1,36 @@
+{
+  "Random Forest": {
+    "accuracy": 0.6889,
+    "precision": 0.6555,
+    "recall": 0.7077,
+    "f1": 0.6806,
+    "roc_auc": 0.7593
+  },
+  "Simple accuracy threshold": {
+    "accuracy": 0.5869,
+    "precision": 0.5336,
+    "recall": 0.9366,
+    "f1": 0.6798
+  },
+  "experiment": {
+    "synthetic_learners": 8000,
+    "observations": 128000,
+    "train_learners": 6000,
+    "test_learners": 2000,
+    "features": [
+      "n_answered",
+      "n_correct",
+      "accuracy",
+      "a1_accuracy",
+      "b1_accuracy",
+      "b2_accuracy",
+      "mean_difficulty",
+      "accuracy_low_high_gap",
+      "error_rate_high",
+      "difficulty_weighted_accuracy"
+    ],
+    "split": "GroupShuffleSplit by learner; no learner in both sets",
+    "target": "simulated latent subtopic mastery below 0.56",
+    "warning": "Synthetic simulation only; does not establish accuracy on real English learners."
+  }
+}

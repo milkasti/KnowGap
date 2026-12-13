@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnowGap — English knowledge check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome">know<span>gap</span><i>®</i></a>
+      <div class="top-note">ENGLISH KNOWLEDGE CHECK</div>
+      <div class="top-mark" aria-hidden="true">✳</div>
+    </header>
+
+    <main>
+      <section id="welcome" class="screen welcome-screen">
+        <div class="welcome-kicker"><span class="dot"></span> FIND YOUR ENGLISH LEVEL</div>
+        <h1>Know what<br>you <em>know.</em></h1>
+        <p class="intro">Проверь свой английский, найди сильные стороны<br class="desktop-only"> и узнай, какие темы стоит повторить.</p>
+        <button id="startBtn" class="primary-btn">НАЧАТЬ ТЕСТИРОВАНИЕ <span>↗</span></button>
+        <div class="welcome-foot">
+          <span>40 QUESTIONS · MAX 45</span><span class="foot-line"></span><span>A1 — C1</span>
+        </div>
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="star star-one">✳</div><div class="star star-two">✳</div>
+      </section>
+
+      <section id="quiz" class="screen quiz-screen hidden">
+        <div class="quiz-topline">
+          <span class="eyebrow">KNOWGAP / TEST</span>
+          <span id="questionCounter" class="counter">01 / 40</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <div class="question-meta">
+          <span id="levelPill" class="level-pill">A1–A2</span>
+          <span id="topicLabel" class="topic-label">GRAMMAR</span>
+        </div>
+        <h2 id="questionText" class="question-text">Question goes here</h2>
+        <div id="options" class="options-grid"></div>
+        <div class="quiz-actions">
+          <button id="backBtn" class="text-btn" type="button">← НАЗАД</button>
+          <button id="nextBtn" class="primary-btn next-btn" type="button" disabled>ДАЛЕЕ <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="loading" class="screen loading-screen hidden">
+        <div class="loading-symbol">✳</div>
+        <p class="eyebrow">KNOWGAP / ANALYSIS</p>
+        <h2>Анализируем<br><em>твои ответы.</em></h2>
+        <p>Система проверяет ответы и при необходимости задаёт уточняющие вопросы.</p>
+      </section>
+
+      <section id="results" class="screen results-screen hidden">
+        <div class="results-heading">
+          <div><h2>Твой результат<span>.</span></h2></div>
+          <div class="result-stamp">TEST<br>COMPLETE ✳</div>
+        </div>
+        <div class="score-panel">
+          <div class="score-main">
+            
+            <div class="score-number"><span id="scoreValue">0</span><small>%</small></div>
+            <strong id="correctCount" class="score-count">0/40</strong>
+          </div>
+          <div class="level-card">
+            <span>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</span>
+            <strong id="levelValue">A1–A2</strong>
+            <small>не является сертификатом CEFR</small>
+          </div>
+        </div>
+        <div class="results-columns">
+          <div class="topic-results">
+            <div class="section-title">
+              <div><p class="eyebrow">YOUR ENGLISH</p><h3>Результаты по направлениям</h3></div>
+            </div>
+            <div id="topicChart" class="topic-chart"></div>
+            <div id="encouragement" class="encouragement-card" aria-live="polite"><span id="encouragementText"></span></div>
+          </div>
+          <aside class="ml-panel">
+            <div class="ml-panel-head">
+              <h3>Вероятные пробелы</h3>
+            </div>
+            <div class="ml-legend">
+              <div><i class="legend-dot high"></i><span>70–100% · высокая</span></div>
+              <div><i class="legend-dot medium"></i><span>45–69% · средняя</span></div>
+              <div><i class="legend-dot low"></i><span>0–44% · низкая</span></div>
+            </div>
+            <div id="mlFindings" class="ml-findings"></div>
+          </aside>
+        </div>
+        <div class="gap-panel">
+          <div class="gap-icon">✳</div>
+          <div><p class="eyebrow">WHAT TO IMPROVE</p><h3>Что желательно повторить</h3><div id="gapText">Рекомендации появятся здесь.</div></div>
+        </div>
+        <p id="resultNote" class="result-note"></p>
+        <div class="results-actions">
+          <button id="restartBtn" class="primary-btn">ПРОЙТИ ЕЩЁ РАЗ <span>↻</span></button>
+          <button id="homeBtn" class="text-btn">НА ГЛАВНУЮ</button>
+        </div>
+      </section>
+    </main>
+    <footer><span>ВЫПОЛНЯЛИ: ИГНАТЬЕВА МАРИНА И НИКОЛАЕВА АЛИСА</span><span>ПРИКЛАДНАЯ ИНФОРМАТИКА 4 КУРС</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
