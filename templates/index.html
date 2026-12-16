@@ -24,7 +24,7 @@
         <p class="intro">Проверь свой английский, найди сильные стороны<br class="desktop-only"> и узнай, какие темы стоит повторить.</p>
         <button id="startBtn" class="primary-btn">НАЧАТЬ ТЕСТИРОВАНИЕ <span>↗</span></button>
         <div class="welcome-foot">
-          <span>40 QUESTIONS</span><span class="foot-line"></span><span>A1 — C1</span>
+          <span>40 QUESTIONS · MAX 45</span><span class="foot-line"></span><span>A1 — C1</span>
         </div>
         <div class="orb orb-one"></div><div class="orb orb-two"></div>
         <div class="star star-one">✳</div><div class="star star-two">✳</div>
@@ -46,29 +46,25 @@
           <button id="backBtn" class="text-btn" type="button">← НАЗАД</button>
           <button id="nextBtn" class="primary-btn next-btn" type="button" disabled>ДАЛЕЕ <span>→</span></button>
         </div>
-        <p class="quiz-hint">Выбери один вариант ответа</p>
       </section>
 
       <section id="loading" class="screen loading-screen hidden">
         <div class="loading-symbol">✳</div>
         <p class="eyebrow">KNOWGAP / ANALYSIS</p>
         <h2>Анализируем<br><em>твои ответы.</em></h2>
-        <p>Система оценивает результаты по отдельным темам.</p>
+        <p>Система проверяет ответы и при необходимости задаёт уточняющие вопросы.</p>
       </section>
 
       <section id="results" class="screen results-screen hidden">
         <div class="results-heading">
-          <div>
-            <p class="eyebrow">KNOWGAP / YOUR RESULTS</p>
-            <h2>Твой результат<span>.</span></h2>
-          </div>
+          <div><h2>Твой результат<span>.</span></h2></div>
           <div class="result-stamp">TEST<br>COMPLETE ✳</div>
         </div>
         <div class="score-panel">
           <div class="score-main">
-            <span class="score-caption">ОБЩИЙ РЕЗУЛЬТАТ</span>
+            
             <div class="score-number"><span id="scoreValue">0</span><small>%</small></div>
-            <span id="correctCount" class="score-sub">0 из 40 правильных ответов</span>
+            <strong id="correctCount" class="score-count">0/40</strong>
           </div>
           <div class="level-card">
             <span>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</span>
@@ -76,16 +72,29 @@
             <small>не является сертификатом CEFR</small>
           </div>
         </div>
-        <div class="chart-section">
-          <div class="section-title">
-            <div><p class="eyebrow">SKILL BREAKDOWN</p><h3>Знания по темам</h3></div>
-            <span class="chart-legend"><i></i> процент правильных ответов</span>
+        <div class="results-columns">
+          <div class="topic-results">
+            <div class="section-title">
+              <div><p class="eyebrow">YOUR ENGLISH</p><h3>Результаты по направлениям</h3></div>
+            </div>
+            <div id="topicChart" class="topic-chart"></div>
+            <div id="encouragement" class="encouragement-card" aria-live="polite"><span id="encouragementText"></span></div>
           </div>
-          <div id="topicChart" class="topic-chart"></div>
+          <aside class="ml-panel">
+            <div class="ml-panel-head">
+              <h3>Вероятные пробелы</h3>
+            </div>
+            <div class="ml-legend">
+              <div><i class="legend-dot high"></i><span>70–100% · высокая</span></div>
+              <div><i class="legend-dot medium"></i><span>45–69% · средняя</span></div>
+              <div><i class="legend-dot low"></i><span>0–44% · низкая</span></div>
+            </div>
+            <div id="mlFindings" class="ml-findings"></div>
+          </aside>
         </div>
         <div class="gap-panel">
           <div class="gap-icon">✳</div>
-          <div><p class="eyebrow">WHAT TO IMPROVE</p><h3>На что обратить внимание</h3><p id="gapText">Рекомендации появятся здесь.</p></div>
+          <div><p class="eyebrow">WHAT TO IMPROVE</p><h3>Что желательно повторить</h3><div id="gapText">Рекомендации появятся здесь.</div></div>
         </div>
         <p id="resultNote" class="result-note"></p>
         <div class="results-actions">
@@ -94,7 +103,7 @@
         </div>
       </section>
     </main>
-    <footer><span>KNOWGAP © 2026</span><span>LEARN. CHECK. GROW.</span></footer>
+    <footer><span>ВЫПОЛНЯЛИ: ИГНАТЬЕВА МАРИНА И НИКОЛАЕВА АЛИСА</span><span>ПРИКЛАДНАЯ ИНФОРМАТИКА 4 КУРС</span></footer>
   </div>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
