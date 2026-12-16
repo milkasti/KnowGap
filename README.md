@@ -1,28 +1,37 @@
-# KnowGap — public deployment package
+# KnowGap — локальный прототип
 
-Flask application for an English diagnostic test. The app serves a 40-question main test and may offer up to 5 additional questions. The Random Forest model is trained automatically on first startup if the model file is absent.
+## Что изменено в версии
+- Один тест содержит 40 вопросов: по 10 на Grammar, Vocabulary, Reading и Functional English.
+- Вопросы случайно выбираются из банка из 80 заданий (по 20 на направление).
+- Внутри каждого направления сохраняется баланс сложности: 3 вопроса A1–A2, 4 вопроса B1–B1+ и 3 вопроса B2–C1.
+- Порядок вопросов и вариантов ответов перемешивается при каждом запуске.
+- Правильные ответы остаются на сервере и не отправляются браузеру.
+- После каждого завершённого теста показываются общий результат, предварительная оценка уровня и прогноз Random Forest по каждому направлению.
+- Модель обучается на синтетических попытках, созданных по той же схеме отбора 40 вопросов.
 
-## Deploy on Render
+## Запуск в Windows PowerShell
+1. Откройте папку проекта в VS Code.
+2. Создайте окружение (если его ещё нет): `python -m venv .venv`
+3. Активируйте: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` затем `.\.venv\Scripts\Activate.ps1`
+4. Установите зависимости: `python -m pip install -r requirements.txt`
+5. Запустите: `python app.py`
+6. Откройте `http://127.0.0.1:5000`.
 
-1. Upload the contents of this folder to a GitHub repository (keep the folder structure).
-2. In Render, choose **New → Blueprint** and connect the repository, or create a Web Service with:
-   - Runtime: Python
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `gunicorn app:app --workers 1 --threads 4 --timeout 600 --bind 0.0.0.0:$PORT`
-3. The first startup trains the Random Forest model from the included synthetic training generator. This can take several minutes; wait for the service to become Live.
-4. Check `/health` after deployment.
+## ML и ограничения
+Модель Random Forest обучается локально при первом запуске из `data/synthetic_model_dataset.csv` и сохраняется в `ml/random_forest_local.pkl`. Метрики в `data/synthetic_metrics.json` получены на синтетической симуляции; они не доказывают точность на реальных людях. Прогноз по темам — предварительная учебная оценка, а оценка уровня не является официальным сертификатом CEFR.
 
-## Local run on Windows
+Вопросы перемешиваются и правильные варианты не раскрываются до отправки теста. Это снижает вероятность запоминания фиксированного набора, но не может полностью исключить списывание.
 
-```powershell
-python -m pip install -r requirements.txt
-python app.py
-```
 
-Open `http://127.0.0.1:5000`.
+## Персональные рекомендации по результатам
 
-## Notes
+После завершения теста приложение формирует до пяти конкретных рекомендаций по подтемам, в заданиях которых пользователь допустил ошибки. Названия тем берутся из отдельного поля `recommendation_topic` банка вопросов (`data/questions.csv`): для Grammar и Vocabulary это конкретные языковые темы, для Functional English — конкретные конструкции и речевые модели, для Reading — конкретные навыки чтения. Это прозрачная логика обратной связи на основе ответов, а не отдельная ML-модель. Random Forest по-прежнему оценивает вероятность пробела на уровне четырёх основных направлений.
 
-- The 33–45 MB prebuilt `.pkl` model is intentionally not included: GitHub's browser uploader has a 25 MB per-file limit. `app.py` detects its absence and trains a compatible model on first startup using `train_model.py`.
-- Training data and labels are synthetic. Model probabilities are estimates from that simulation, not validated probabilities for real learners.
-- SQLite is stored in `knowgap.sqlite3`. On Render's free service, local filesystem data is ephemeral and may be lost after redeploy/restart. The test flow itself works without preserving attempt history. For durable history, attach persistent storage or migrate to managed PostgreSQL.
+При первом запуске папка `ml` создаётся автоматически для сохранения локально обученной модели.
+
+
+## Развёртывание на Render
+
+Для Web Service используйте корневую папку `KnowGap_web_v2`. Build Command: `pip install -r requirements.txt`. Start Command: `gunicorn app:app --workers 2 --threads 4 --bind 0.0.0.0:$PORT`.
+
+Активные тесты теперь сохраняются в SQLite (`active_tests`), поэтому запросы от разных Gunicorn workers на одном экземпляре приложения используют одну и ту же сессию. Незавершённые тесты автоматически удаляются через 12 часов. При полном перезапуске/пересоздании экземпляра Render незавершённая сессия может исчезнуть, если для базы не подключён Persistent Disk. Для обычного прохождения теста без перезапуска этого исправления достаточно.
